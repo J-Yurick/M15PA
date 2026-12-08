@@ -1,0 +1,62 @@
+1> My Prompt
+For my Python programming course, I have an assignment where I'm supposed to utilize AI to help identify two logic errors in a script. I'm still learning Python, so I'd like you to approach this as a tutor.
+
+The script below is supposed to calculate the total number of penguins, determine which species has the largest population, and calculate its percentage of the total population.
+
+The total should be 342, and Adelie should have the largest count of 151.
+
+What I need from you is to identify the two logic errors, briefly explain why they're wrong, and provide the corrected statements. I don't need you to rewrite the entire script.
+
+# PalmerPenguinsM15.py
+# J. Andrew Yurick
+# December 8, 2026
+# Module 15 Lab and Programming Assignment
+
+# Palmer Penguins species data
+species = ["Adelie", "Chinstrap", "Gentoo"]
+counts = [151, 68, 123]
+
+print("Palmer Penguins Analysis")
+print()
+
+# Calculate the total number of penguins
+total = counts[0] + counts[1]
+
+# Find the species with the largest count
+largest_index = counts.index(min(counts))
+largest_species = species[largest_index]
+largest_count = counts[largest_index]
+
+# Calculate the percentage of the largest species
+percentage = largest_count / total * 100
+
+# Display the results
+print("Total penguins:", total)
+print("Largest species:", largest_species)
+print("Largest count:", largest_count)
+print(f"Percentage of total: {percentage:.2f}%")
+
+
+2> Chatbot Response
+1. The total excludes Gentoo penguins. counts[0] + counts[1] adds only 151 and 68. Use sum() to add every count:
+   total = sum(counts)
+   
+   
+   This produces the correct total of 342.
+2. The largest-species calculation uses min(). That selects the smallest count, 68. Use max() to find the largest count, then .index() to find its position:
+   largest_index = counts.index(max(counts))
+   
+   
+   This selects Adelie, with 151 penguins.
+With these corrections, the existing percentage calculation produces 44.15%.
+
+
+3>My Answers to the three questions in Part 4
+1.Did the AI correctly identify both logic errors? Explain briefly.
+Yes, the AI correctly identified that the total calculation was missing the third species and that the script was using min() instead of max() to determine the largest population.
+
+2.Why is it important to verify AI-generated code instead of assuming that its suggestions are correct?
+AI can make mistakes or misinterpret what the code is intended to accomplish. It's important to understand the suggested changes and verify that they produce the expected results.
+
+3.What is one potential risk of using AI-generated programming solutions without reviewing them?
+The code could contain logic errors that go unnoticed because the program runs without generating an exception. This could result in incorrect data being used to make decisions.
